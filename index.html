@@ -1,0 +1,156 @@
+<body style="background:black; color:white; text-align:center; font-family:Arial; margin:0; padding:20px;">
+
+<div style="max-width:700px; margin:auto;">
+
+<div id="screen1">
+<h2>Enter Passcode 💙</h2>
+<input id="code" placeholder="DDMM" style="padding:10px; font-size:16px;">
+<br><br>
+<button onclick="check()">Enter</button>
+</div>
+
+<div id="screen2" style="display:none;">
+<h1>Happy Birthday Affu 🎂</h1>
+<button onclick="next(3)">Next</button>
+</div>
+
+<div id="screen3" style="display:none;">
+<h2>Are you ready for surprise? 🧸</h2>
+<button onclick="next(4)">Yes</button>
+<button onclick="no()">No</button>
+</div>
+
+<div id="screen4" style="display:none;">
+<h2>🎁 Gifts for you</h2>
+
+<div style="margin-top:20px;">
+<span style="font-size:40px; cursor:pointer;" onclick="gift1()">🎁</span>
+<span style="font-size:40px; cursor:pointer; margin:0 20px;" onclick="gift2()">🎁</span>
+<span style="font-size:40px; cursor:pointer;" onclick="gift3()">🎁</span>
+</div>
+
+</div>
+
+<div id="screen5" style="display:none;">
+<h2>Make a wish ✨</h2>
+
+<div id="cake" style="font-size:60px; margin:20px;">
+🎂🕯️🕯️🕯️
+</div>
+
+<button onclick="blow()">Blow 🎂</button>
+
+<p id="wishText" style="margin-top:20px;"></p>
+
+</div>
+
+<div id="screen6" style="display:none;">
+
+<h2>I miss us together 💙</h2>
+
+<p style="max-width:600px; margin:20px auto; line-height:1.8;">
+Even with distance… it never really feels like you're far.
+Somehow, you’re always here.
+</p>
+
+<img src="us1.jpg" width="200" style="border-radius:10px; margin:10px;">
+<img src="us2.jpg" width="200" style="border-radius:10px; margin:10px;">
+
+<p style="margin-top:20px;">
+Not perfect… not planned… but somehow, still us.
+</p>
+
+</div>
+
+<div id="screen7" style="display:none;">
+
+<h2>For you 💌</h2>
+
+<p style="max-width:600px; margin:20px auto; line-height:1.8;">
+You’re not just someone I met…  
+you’re someone who stayed.
+
+In quiet moments, in loud thoughts,  
+somehow… always there.
+
+You don’t even try,  
+and still… you matter more than most things I ever planned.
+
+And maybe that’s what makes it real.
+</p>
+
+<img src="her1.jpg" width="200" style="border-radius:10px; margin:10px;">
+<img src="her2.jpg" width="200" style="border-radius:10px; margin:10px;">
+
+</div>
+
+<div id="screen8" style="display:none;">
+
+<h2>😤</h2>
+
+<p style="font-size:18px; margin-top:20px;">
+Ahh… so greedy huh?
+
+Save something for next year 😌🎁
+</p>
+
+</div>
+
+<script>
+function check(){
+let val = document.getElementById("code").value;
+if(val === "2006") { // CHANGE THIS
+next(2);
+}else{
+alert("Wrong 😡 Try again");
+}
+}
+
+function next(n){
+for(let i=1;i<=8;i++){
+let s = document.getElementById("screen"+i);
+if(s) s.style.display="none";
+}
+
+let target = document.getElementById("screen"+n);
+if(target) target.style.display="block";
+}
+
+function no(){
+document.getElementById("screen3").innerHTML = `
+<h2>HOW DARE YOU 😤</h2>
+<button onclick="retry()">Try Again</button>
+`;
+}
+
+function retry(){
+document.getElementById("screen3").innerHTML = `
+<h2>Are you ready for surprise? 🧸</h2>
+<button onclick="next(4)">Yes</button>
+<button onclick="no()">No</button>
+`;
+}
+
+function gift1(){
+next(5); // cake → then screen6
+}
+
+function gift2(){
+next(7); // letter screen
+}
+
+function gift3(){
+next(8); // playful screen
+}
+
+function blow(){
+document.getElementById("cake").innerHTML = "🎂";
+document.getElementById("wishText").innerHTML = "Happy Birthday, my love 💙";
+
+setTimeout(() => {
+next(6);
+}, 1500);
+}
+</script>
+</div>
+</body>
